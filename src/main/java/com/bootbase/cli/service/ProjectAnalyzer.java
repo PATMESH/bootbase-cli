@@ -71,6 +71,20 @@ public class ProjectAnalyzer {
             ));
         }
 
+        if (dependencies.contains(DependencyType.MONGODB)) {
+            folders.addAll(Arrays.asList(
+                    "src/main/java/" + basePackagePath + "/document",
+                    "src/main/java/" + basePackagePath + "/repository"
+            ));
+        }
+
+        if (dependencies.contains(DependencyType.REDIS)) {
+            folders.addAll(Arrays.asList(
+                    "src/main/java/" + basePackagePath + "/cache",
+                    "src/main/java/" + basePackagePath + "/cache/config"
+            ));
+        }
+
         if (dependencies.contains(DependencyType.KAFKA)) {
             folders.addAll(Arrays.asList(
                     "src/main/java/" + basePackagePath + "/kafka/producer",
@@ -120,6 +134,11 @@ public class ProjectAnalyzer {
                     "APIResponse.java.tpl", "APIResponse.java", "dto/response"));
             templates.add(new ProjectStructure.TemplateFile(
                     "BaseController.java.tpl", "BaseController.java", "controller"));
+        }
+
+        if (dependencies.contains(DependencyType.REDIS)) {
+            templates.add(new ProjectStructure.TemplateFile(
+                    "RedisConfig.java.tpl", "RedisConfig.java", "cache/config"));
         }
 
         if (dependencies.contains(DependencyType.AOP)) {
