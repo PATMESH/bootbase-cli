@@ -114,10 +114,7 @@ public class ProjectAnalyzer {
     }
 
     private boolean isWebApplication(Set<DependencyType> dependencies) {
-        return dependencies.contains(DependencyType.WEB) ||
-                dependencies.stream().anyMatch(dep ->
-                        dep.getKeywords().contains("webflux") ||
-                                dep.getKeywords().contains("reactive"));
+        return dependencies.contains(DependencyType.WEB) || dependencies.contains(DependencyType.WEBFLUX);
     }
 
 
